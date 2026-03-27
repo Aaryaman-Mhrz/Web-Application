@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS Basics</title>
+</head>
+<body>
+
+<h2>Introduction To JavaScript</h2>
+<button onclick="runExample()">Run</button>
+
+<p id="output"></p>
+
+<script>
+  function runExample() {
+    // let, const
+    let a = 5;
+    const b = 10;
+    var c="Hello";
+
+    // arrow function
+    const add = (x, y) => x + y;
+
+    // object
+    const user = { name: "Aaryaman", age: 20 };
+
+    // map
+    let nums = [1,2,3];
+    let doubled = nums.map(n => n * 2);
+
+    // filter
+    let even = nums.filter(n => n % 2 === 0);
+
+    document.getElementById("output").innerText =
+    c +
+      " | Sum: " + add(a,b) + 
+      " | Name: " + user.name +
+      " | Doubled: " + doubled +
+      " | Even: " + even;
+  }
+</script>
+
+</body>
+</html>

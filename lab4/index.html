@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input {
+      width: 70%;
+      padding: 8px;
+    }
+
+    button {
+      padding: 8px;
+      margin: 5px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .todo {
+      margin-top: 10px;
+      padding: 5px;
+      background: #eee;
+      border-radius: 5px;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Todo App</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter task">
+  <button onclick="addTodo()">Add</button>
+
+  <div id="todoList"></div>
+</div>
+
+<script>
+  let todos = [];
+
+  function addTodo() {
+    let input = document.getElementById("todoInput");
+    let text = input.value;
+
+    if (text === "") return;
+
+    todos.push({ text: text, done: false });
+    input.value = "";
+
+    displayTodos();
+  }
+
+  function deleteTodo(index) {
+    todos.splice(index, 1);
+    displayTodos();
+  }
+
+  function toggleDone(index) {
+    todos[index].done = !todos[index].done;
+    displayTodos();
+  }
+
+  function displayTodos() {
+    let list = document.getElementById("todoList");
+    list.innerHTML = "";
+
+    todos.forEach((todo, index) => {
+      list.innerHTML += `
+        <div class="todo ${todo.done ? 'done' : ''}">
+          ${todo.text}
+          <br>
+          <button onclick="toggleDone(${index})">Done</button>
+          <button onclick="deleteTodo(${index})">Delete</button>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>

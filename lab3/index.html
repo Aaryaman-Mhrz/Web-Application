@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login & Register</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .form-box {
+      background: white;
+      padding: 20px;
+      margin: auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>Register</h2>
+  <input type="text" id="regEmail" placeholder="Email">
+  <input type="password" id="regPassword" placeholder="Password">
+  <button onclick="register()">Register</button>
+
+  <h2>Login</h2>
+  <input type="text" id="logEmail" placeholder="Email">
+  <input type="password" id="logPassword" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+  let users = [];
+
+  function register() {
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+
+    users.push({ email, password });
+
+    document.getElementById("message").innerText = "Registered Successfully!";
+  }
+
+  function login() {
+    let email = document.getElementById("logEmail").value;
+    let password = document.getElementById("logPassword").value;
+
+    let user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+      document.getElementById("message").innerText = "Login Successful!";
+    } else {
+      document.getElementById("message").innerText = "Invalid Credentials!";
+    }
+  }
+</script>
+
+</body>
+</html>

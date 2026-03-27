@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 6 - User Todo</title>
+</head>
+<body>
+
+<h2>Add Todo</h2>
+<input id="userId" placeholder="User ID">
+<input id="todoText" placeholder="Todo text">
+<button onclick="addTodo()">Add</button>
+
+<h2>My Todos</h2>
+<input id="searchUserId" placeholder="Enter User ID">
+<button onclick="getTodos()">Show Todos</button>
+
+<div id="output"></div>
+
+<script>
+async function addTodo() {
+  let user_id = document.getElementById("userId").value;
+  let text = document.getElementById("todoText").value;
+
+  let res = await fetch("http://127.0.0.1:8000/todos", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ user_id: parseInt(user_id), text })
+  });
+
+  let data = await res.json();
+  alert(data.message);
+}
+
+async function getTodos() {
+  let user_id = document.getElementById("searchUserId").value;
+
+  let res = await fetch(`http://127.0.0.1:8000/todos/${user_id}`);
+  let data = await res.json();
+
+  let output = document.getElementById("output");
+  output.innerHTML = "";
+
+  data.forEach(todo => {
+    output.innerHTML += `<p>${todo.text}</p>`;
+  });
+}
+</script>
+
+</body>
+</html>
